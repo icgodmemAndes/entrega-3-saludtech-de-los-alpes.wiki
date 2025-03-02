@@ -33,11 +33,52 @@ Para el desarrollo de la entrega cuatro, de acuerdo a los [escenarios de calidad
 
 ---
 ## Definicion de Eventos de Acuerdo a los Escenarios de Calidad
+Como se puede observar, en este experimento contaremos con cuatro componentes que interactuarán entre sí mediante comandos y eventos emitidos:
 
+* El primer componente es un **comando enviado por el Backend for Frontend para solicitar la creación de una ingesta**. El microservicio de ingesta está suscrito al tópico donde se emite dicho comando y, al recibir el mensaje, extrae la información relevante, como el ID del proveedor, el ID del paciente y la ruta del archivo que se intenta persistir. <br>
+
+* Una vez el microservicio ingesta procesa el comando previamente mencionado, éste emite un **evento notificando la creación de ingesta** así como un comando para la anonimización de la data. 
+  * **El evento** es consumido por el `modulo de Imagenes de Ingesta`, mediante el cual se hace simulacion mediante **randomización para persistir en la base de datos si la imagen fue aceptada o rechadaza**.<br>
+  * **El comando** emitido tiene como fin **solicitar el anonimizado de las imagenes**. Este comando consumido por el microservicio de anonimización de datos.<br>
+
+* Dentro del microservicio **anonimizador de datos** se emite dos comandos una vez la anonimización es procesada exitosamente
+  * **El primer comando** es consumido por el microservicio de **etiquetado y categorización** mediante el cual se solicita la categorización y etiquetado de la data.<br>
+  * **El segundo comando** que emite solicita la **eliminación de la data en crudo ingestada**. Este comando emite un mensaje enviando el **ingesta_id** y es consumido por el microservicio **ingesta**, el cual realiza **un soft delete** de la información de la ingesta.<br>
+
+* Dentro del microservicio de **etiquetado y categorizacion de datos** se emite un comando de entrenamiento de data al IA. Para fines de este experimento, estamos simulando la respuesta de los modelos de entrenamiento, y se emite un segundo comando para que después de etiquetado y categorización **se distribuya la información**.<br><br><br>
+
+### Haciendo uso de Eventos de Integración:
+
+Bajo lo mencionado anteriormente, hemos optado por el uso de **eventos de integración** en lugar de eventos con carga de estado debido a las siguientes razones: 
+
+1. Los eventos de integración permite un _**desacomplamiento entre microservicios**_ ya que permite la interación sin depende del estado completo de otros servicios. Cada microservicio necesita reaccionar únicamente a eventos relevantes sin almacenar o gestionar información innecesaria (_**ej: El microservicio de etiquetado y categorización no necesita enterarse de que la data cruda es eliminada**_). 
+
+2. Con el uso de eventos de integración _**se optimiza el tráfico de datos **_ dado que el peso de los mensajes en la comunicación son significativamente de menor peso vs los mensajes emitidos a partir de eventos de integración, con lo que se hace uso eficiente en el uso de la red y por ende se mejora la eficiencia general del sistema. 
+
+3. Al representar acciones especificas, los eventos de integración facilizan la trazabilidad de los cambios que ocurrieron en el sistema, lo que a su vez favorece al monitoreo y depuración.
+
+4. Finalmente, y como se ha podido observar a lo largo del contenido del curso, los eventos de integración facilitan la restauración en el flujo de trabajo en caso de fallos o pérdida de datos, sin necesidad de reconstruir estados completos de las entidades involucradas. Esto está alineado con el objetivo que se quiere lograr mediante el atributo de calidad de Integridad.<br><br><br>
+
+### Avro vs Protobuf:
+Para la serialización de eventos, hemos decidio usar Apache Avro en lugar de Protobuf debido a las siguientes ventajas: 
+
+1. Avro permite una definicion menos estricta y manejo de cambios en versiones menos complejo. Esto a su vez facilita la integración en la comunicación entre microservicios, en donde se pueden tener diferentes versiones del esquema sin romper la retrocompatibilidad entre estos.
+
+2. Al tener como restricción técnica el uso de Apache Pulsar como Broker de eventos, vemos que Avro ofrece una integración más fluida gracias a su compatibilidad con Confliente Schema Registry, permitiendo validar y gestionar esquemas de eventos de manera centralizada. 
+
+3. Avro tiene un mejor desempeño en escenarios donde se requiere serialización rápida y eficiente, al igual que favorece el desacoplamiento y la escalabilidad, lo cual se alinea con los atributos de calidad que hemos seleccionado para la ejecución de este experimento. 
 
 ---
 ## Patrones y Tacticas Usados para el almacenado de datos
+Para este experimento, hemos optado por un enfoque híbrido de almacenamiento de datos, combinando elementos del patrón **descentralizado** con ciertas estrategias de sincronización cuando sea necesario. A continuación, las razones que nos llevaron a tomar dicha decision: 
 
+
+1. Mayor autonomía de los microservicios (Descentralización):
+Cada uno de los tres microservicios mantendrá su propia base de datos con el fin de garantizar la independencia y favorecer el desacoplamiento. A su vez esto facilita la escalabilidad, permitiendo que cada servicio maneje su propia lógica de persistencia sin depender de una única base de datos centralizada. 
+
+2. Aunque cada microservicio mantiene su propia base de datos, ciertos datos clave, como el estado de procesamiento de la ingesta de datos es propagado a través de los eventos de integración, esto con el fin de evitar consultas a otras bases de datos, facilitando así la sincronización eventual sin generar dependencias fuertes.
+
+3. Para garantizar la trazabilidad de los datos, vamos aplicar estrategias como soft delete en el microservicio de ingesta. Esto nos permitirá eliminar registros sin perder completamente la información. 
 
 ---
 ## Plataforma de Despliegue
