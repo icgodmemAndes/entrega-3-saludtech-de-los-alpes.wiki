@@ -81,5 +81,36 @@ Cada uno de los tres microservicios mantendrá su propia base de datos con el fi
 
 3. Para garantizar la trazabilidad de los datos, vamos aplicar estrategias como soft delete en el microservicio de ingesta. Esto nos permitirá eliminar registros sin perder completamente la información. 
 
+
+### Uso del Patron CRUD
+
+Además de ser un patron ampliamente utilizado, consideramos que para el objetivo que se quiere con el experimento de poner en marcha una prueba de concepto, el tener que no depender de una infraestructura adicional para el almacenamiento de eventos como sucede con los Event Sourcing, nos facilitó el desarrollo y mantenimiento de los microservicios. 
+
+Adicional a esto con el Patron CRUD se pueden acceder directamente a la ultima versión del estado de la informacion sin necesidad de tener que construirlo desde el historial de eventos. Esto reduce complejidad operatica y facilita las consultas en tiempo real. Además por como se han estructurado las operaciones y gestion de los datos dentro de los microservicios del experimento, no requerimos mecanismos avanzados de versionado o trazabilidad granular de cambios en el estado. 
+
+Por ultimo, como decidimos implementar dentro de ciertas tablas Soft Delete en lugar de eliminaciones fisicas, con el patron CRUD se facilita la trazabilidad sin mantener un historial completo de eventos. 
+
 ---
 ## Plataforma de Despliegue
+
+Para este experimento, hemos decidido utilizar Google Cloud Platform (GCP) como nuestra plataforma de despliegue. La principal razon es que contabamos con el bono redimible otorgado por la universidad, adicional a la experiencia que hemos adquirido en cursos anteriores en el manejo de la plataforma nos permite reducir el costo y esfuerzo requerido para la implementación.  Adicional GCP se caracteriza por ser una plataforma flexible que permite el escalado automático de los recursos segun la demanda, ideal para el tipo de pruebas de carga y analisis de rendimiento que necesitamos realizar dentro de este experimento. 
+
+Otra de las razones por las que elegimos GCP es su compatibilidad con Kubernetes mediante su servicio Google Kubernetes Engine, lo que facilita aun mas el despliegue de aplicaciones basadas en microservicios como sucede en este caso, garantizando a su vez que cada microservicio puede operar de forma independiente dentro de una arquitectura distribuida. 
+
+Dentro de la Herramienta s se construyeron los siguientes recursos: 
+
+### Instancia EC2 Para el despliegue de Pulsar
+
+![Captura de pantalla 2025-03-02 a la(s) 6 07 30 p  m](https://github.com/user-attachments/assets/d30c60e9-e93c-4f69-a7fd-407da92c7ce6)
+
+
+### Base de Datos MySQL
+
+### Cluster de Kubernetes con Kubernetes Engine
+
+![Captura de pantalla 2025-03-02 a la(s) 6 09 22 p  m](https://github.com/user-attachments/assets/58e21e22-7694-4121-b50d-9cd7b0d5711a)
+
+
+### Cargas de trabajo para cada uno de los microservicios
+
+
