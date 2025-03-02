@@ -8,6 +8,9 @@ Para el desarrollo de la entrega cuatro, de acuerdo a los [escenarios de calidad
 * Atributo de Calidad: Confidencialidad
   * Escenario de Calidad: Anonimizador de Datos
 
+  ![Captura de pantalla 2025-03-01 a la(s) 9 17 47 p  m](https://github.com/user-attachments/assets/bcee389f-a3ac-49f0-a19a-43a3e9e0ab2f)
+
+
 * Atributo de Calidad: Escalabilidad
   * Escenario de Calidad: Ingesta Masiva de Datos
 
