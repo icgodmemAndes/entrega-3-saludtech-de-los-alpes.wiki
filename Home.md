@@ -16,6 +16,6 @@
 ---
 # [Semana 6 - Entrega 4 (Parcial)](https://github.com/icgodmemAndes/entrega-3-saludtech-de-los-alpes/wiki/Semana-6)
 * [Seleccion de Escenarios de Calidad](https://github.com/icgodmemAndes/entrega-3-saludtech-de-los-alpes/wiki/Semana-6#selección-de-escenarios-de-Calidad)
-* [Definicion de Eventos de Acuerdo a los Escenarios de Calidad](https://github.com/icgodmemAndes/entrega-3-saludtech-de-los-alpes/wiki/Semana-6#defininicion-de-eventos-de-acuerdo-a-los-escenarios-de-calidad)
+* [Definicion de Eventos de Acuerdo a los Escenarios de Calidad](https://github.com/icgodmemAndes/entrega-3-saludtech-de-los-alpes/wiki/Semana-6#definicion-de-eventos-de-acuerdo-a-los-escenarios-de-calidad)
 * [Patrones y Tacticas Usados para el almacenado de datos](https://github.com/icgodmemAndes/entrega-3-saludtech-de-los-alpes/wiki/Semana-6#patrones-y-tacticas-usados)
 * [Plataforma de Despliegue](https://github.com/icgodmemAndes/entrega-3-saludtech-de-los-alpes/wiki/Semana-6#plataforma-de-despliegue)
