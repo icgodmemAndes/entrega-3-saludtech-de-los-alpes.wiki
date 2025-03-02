@@ -68,6 +68,7 @@ Para la serialización de eventos, hemos decidio usar Apache Avro en lugar de Pr
 
 3. Avro tiene un mejor desempeño en escenarios donde se requiere serialización rápida y eficiente, al igual que favorece el desacoplamiento y la escalabilidad, lo cual se alinea con los atributos de calidad que hemos seleccionado para la ejecución de este experimento. 
 
+### Haciendo uso de Eventos de Integración:
 ---
 ## Patrones y Tacticas Usados para el almacenado de datos
 Para este experimento, hemos optado por un enfoque híbrido de almacenamiento de datos, combinando elementos del patrón **descentralizado** con ciertas estrategias de sincronización cuando sea necesario. A continuación, las razones que nos llevaron a tomar dicha decision: 
