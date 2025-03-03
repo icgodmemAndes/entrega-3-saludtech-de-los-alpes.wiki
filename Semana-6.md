@@ -108,6 +108,9 @@ Dentro de la Herramienta s se construyeron los siguientes recursos:
 
 <img width="657" alt="Captura de pantalla 2025-03-02 a la(s) 9 04 10 p  m" src="https://github.com/user-attachments/assets/c6c8d797-4f05-4f94-8cf8-83c2a7523d77" />
 
+### Artifact Registry para imagenes
+![image](https://github.com/user-attachments/assets/70b09084-8548-4dcc-a7a2-c0cf7ca3295b)
+
 
 ### Cluster de Kubernetes con Kubernetes Engine
 
