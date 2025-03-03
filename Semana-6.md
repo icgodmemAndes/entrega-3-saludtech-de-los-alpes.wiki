@@ -71,7 +71,7 @@ Para la serialización de eventos, hemos decidio usar Apache Avro en lugar de Pr
 ### Haciendo uso de Eventos de Integración:
 ---
 ## Patrones y Tacticas Usados para el almacenado de datos
-Para este experimento, hemos optado por un enfoque híbrido de almacenamiento de datos, combinando elementos del patrón **descentralizado** con ciertas estrategias de sincronización cuando sea necesario. A continuación, las razones que nos llevaron a tomar dicha decision: 
+Para este experimento, hemos optado por un enfoque **descentralizado** con ciertas estrategias de sincronización cuando sea necesario. A continuación, las razones que nos llevaron a tomar dicha decision: 
 
 
 1. Mayor autonomía de los microservicios (Descentralización):
