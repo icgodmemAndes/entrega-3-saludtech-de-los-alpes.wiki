@@ -104,13 +104,21 @@ Dentro de la Herramienta s se construyeron los siguientes recursos:
 ![Captura de pantalla 2025-03-02 a la(s) 6 07 30 p  m](https://github.com/user-attachments/assets/d30c60e9-e93c-4f69-a7fd-407da92c7ce6)
 
 
-### Base de Datos MySQL
+### Base de Datos MySQL por cada uno de los microservicios
+
+<img width="657" alt="Captura de pantalla 2025-03-02 a la(s) 9 04 10 p  m" src="https://github.com/user-attachments/assets/c6c8d797-4f05-4f94-8cf8-83c2a7523d77" />
+
 
 ### Cluster de Kubernetes con Kubernetes Engine
 
 ![Captura de pantalla 2025-03-02 a la(s) 6 09 22 p  m](https://github.com/user-attachments/assets/58e21e22-7694-4121-b50d-9cd7b0d5711a)
 
+### Ingress
+<img width="1445" alt="Captura de pantalla 2025-03-02 a la(s) 9 02 05 p  m" src="https://github.com/user-attachments/assets/40752875-9988-4ebc-8994-ea376a912824" />
+
 
 ### Cargas de trabajo para cada uno de los microservicios
+<img width="1454" alt="Captura de pantalla 2025-03-02 a la(s) 9 02 17 p  m" src="https://github.com/user-attachments/assets/90b59241-5324-4761-962a-dd51e0a3a8ec" />
+
 
 
