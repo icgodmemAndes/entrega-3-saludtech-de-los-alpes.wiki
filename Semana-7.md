@@ -100,6 +100,19 @@ La lógica de negocio se encuentra localizada en cada servicio y cada servicio a
 
 ![image](https://github.com/user-attachments/assets/dfea54c1-2ff2-4247-b747-1c1b0ac37f73)
 
+### BFF
+
+Nuestro backend for front posterior a la terminación de los experimentos, además consumir los eventos de creación de una ingesta, se le adicionaron los eventos de ingesta fallida (el cual sucede cuando por coreografía se hace el flujo de compensación) y el evento de alerta ingesta (el cual consiste en notificar que se presento un problema en el eliminado de la data cruda).
+
+Como se observa en la imagen, se logra observar el funcionamiento del backend for Frontend. En la parte superior tenemos el correcto funcionamiento de este componente mediante el uso de GraphQL mediante el cual se hace la ejecución de los compandos emitidos al sistema, para este caso la ejecución del comando crear-ingesta del cual se recibe como codigo de respuesta 203. ​
+​
+A su vez en la parte inferior se observa cómo el Backend For Frontend esta suscrito a los distintos eventos que son emitidos desde el sistema, en este caso son 3 tipos de eventos: ​
+​
+1. Evento-Ingesta-Creada: Emitido desde el componente ingesta una vez se ha creado correctamente una ingesta. ​
+2. Evento-Fallo-Ingesta: Emitido desde el componente ingesta cuando la creación de una ingesta no ha sido correcta. ​
+3. Evento-Alerta-Ingesta: Emitido desde el componente ingesta cuando la eliminacion de data en crudo de una ingesta, una vez ha sucedido la anonimización, no ha sido exitosa. 
+
+![image (5)](https://github.com/user-attachments/assets/e07e3b33-f861-4dd9-a2af-8091f2483df5)
 
 ---
 ## Plataforma de Despliegue
@@ -133,6 +146,3 @@ Dentro de la Herramienta s se construyeron los siguientes recursos:
 
 ### Cargas de trabajo para cada uno de los microservicios
 <img width="1454" alt="Captura de pantalla 2025-03-02 a la(s) 9 02 17 p  m" src="https://github.com/user-attachments/assets/90b59241-5324-4761-962a-dd51e0a3a8ec" />
-
-
-
