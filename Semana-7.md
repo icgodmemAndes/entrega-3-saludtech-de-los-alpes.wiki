@@ -1,5 +1,8 @@
 # Semana 7
 
+### Recursos
+- [Postman Colección](https://documenter.getpostman.com/view/5528678/2sAYdoF7Vr)
+
 ---
 ## Seleccion de Escenarios de Calidad.
 
