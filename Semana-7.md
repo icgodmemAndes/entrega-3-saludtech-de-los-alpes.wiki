@@ -13,7 +13,7 @@ Para el desarrollo de la entrega cuatro, de acuerdo a los [escenarios de calidad
 
 
   * Objetivo:<br>
-  Todas las imagenes recibidas por el sistema deben ser anonimizadas pra garantizar la confidencialidad de los usuarios y los proveedores de salud, evitando que sus datos sensibles sean expuestos. Para ello, los datos sensibles de las imagenes cargadas seran eliminados garantizandose que el 100% de las imagenes deben de estar anonimizadas antes de ser etiquetadas y guardadas. 
+  Todas las imagenes recibidas por el sistema deben ser anonimizadas para garantizar la confidencialidad de los usuarios y los proveedores de salud, evitando que sus datos sensibles sean expuestos. Para ello, los datos sensibles de las imagenes cargadas seran eliminados garantizandose que el 100% de las imagenes deben de estar anonimizadas antes de ser etiquetadas y guardadas. 
 
 
 
