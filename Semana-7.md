@@ -19,7 +19,8 @@ Para el desarrollo de la entrega cuatro, de acuerdo a los [escenarios de calidad
 * Atributo de Calidad: Escalabilidad
   * Escenario de Calidad: Ingesta Masiva de Datos
 
-  ![Captura de pantalla 2025-03-01 a la(s) 9 20 35 p  m](https://github.com/user-attachments/assets/b4850be9-41c5-4c1a-a36a-e5a60b9df3ff)
+![NoMonoliticas-2025-03-08-035958](https://github.com/user-attachments/assets/8d2a4c67-0fd9-445e-9752-c66066b1ebea)
+
 
   * Objetivo: En picos de alta demananda ante un aumento en la cantidad de datos provenientes de partnership, el sistema ingesta debe escalar automaticamente para absorber el incremento, sin generar afectación en latencia ni en la integridad de los datos. Para ello, sistema deberá activar mecanismos de autoescalado y distribuir la carga en multiples instancia, garantizando así que el procesamiento sea continuo y sin retrasos. El incremento en carga debe ser hasta de un 150% en menos de 60 segundos, manteniendo una tasa de procesameinto del 99%. 
 
