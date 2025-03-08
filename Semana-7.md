@@ -2,7 +2,7 @@
 
 ### Recursos
 - [Postman Colección](https://documenter.getpostman.com/view/5528678/2sAYdoF7Vr)
-
+- [Diagramas TO-BE Refinados](https://uniandes-my.sharepoint.com/:b:/g/personal/c_zapatat_uniandes_edu_co/ETiIykxmKKdOhxj27bFC1c0BfyL0lkYXXLCRAk4K4YiVNQ?e=mdeTIv)
 ---
 ## Seleccion de Escenarios de Calidad.
 
