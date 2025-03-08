@@ -1,0 +1,127 @@
+# Semana 7
+
+---
+## Seleccion de Escenarios de Calidad.
+
+Para el desarrollo de la entrega cuatro, de acuerdo a los [escenarios de calidad definidos](https://uniandes-my.sharepoint.com/:p:/g/personal/c_zapatat_uniandes_edu_co/ERB6FDTa5TNMsO7EAE8ovD4BksQSCO-AVHpIfjU_1YjXDQ?e=FcIpLD) hemos selecciónado los siguientes escenarios de calidad para el desarrollo del experimento:
+
+* Atributo de Calidad: Confidencialidad
+  * Escenario de Calidad: Anonimizador de Datos
+
+  ![Captura de pantalla 2025-03-01 a la(s) 9 17 47 p  m](https://github.com/user-attachments/assets/bcee389f-a3ac-49f0-a19a-43a3e9e0ab2f)
+
+  * Objetivo:<br>
+  Todas las imagenes recibidas por el sistema deben ser anonimizadas pra garantizar la confidencialidad de los usuarios y los proveedores de salud, evitando que sus datos sensibles sean expuestos. Para ello, los datos sensibles de las imagenes cargadas seran eliminados garantizandose que el 100% de las imagenes deben de estar anonimizadas antes de ser etiquetadas y guardadas. 
+
+
+
+<br><br>
+* Atributo de Calidad: Escalabilidad
+  * Escenario de Calidad: Ingesta Masiva de Datos
+
+  ![Captura de pantalla 2025-03-01 a la(s) 9 20 35 p  m](https://github.com/user-attachments/assets/b4850be9-41c5-4c1a-a36a-e5a60b9df3ff)
+
+  * Objetivo: En picos de alta demananda ante un aumento en la cantidad de datos provenientes de partnership, el sistema ingesta debe escalar automaticamente para absorber el incremento, sin generar afectación en latencia ni en la integridad de los datos. Para ello, sistema deberá activar mecanismos de autoescalado y distribuir la carga en multiples instancia, garantizando así que el procesamiento sea continuo y sin retrasos. El incremento en carga debe ser hasta de un 150% en menos de 60 segundos, manteniendo una tasa de procesameinto del 99%. 
+
+<br><br>
+* Atributo de Calidad: Integridad
+  * Escenario de Calidad: Integridad en la información Procesada para el etiquetado y categorización de datos
+
+  ![Captura de pantalla 2025-03-01 a la(s) 9 21 46 p  m](https://github.com/user-attachments/assets/213da523-fc53-4bfd-b080-071220e48fca)
+
+  * Objetivo: Garantizar que los datos etiquetados y categorizados sean correctos, completos y no sufran de alteraciones indebildas durante el procesamiento y la transmisión. Para ello no podrá haber pérdida de información ni data corrupta, siendo esta procesada y categorizada en el 99,95% de las veces
+
+---
+## Definicion de Eventos de Acuerdo a los Escenarios de Calidad
+Como se puede observar, en este experimento contaremos con cuatro componentes que interactuarán entre sí mediante comandos y eventos emitidos:
+
+* El primer componente es un **comando enviado por el Backend for Frontend para solicitar la creación de una ingesta**. El microservicio de ingesta está suscrito al tópico donde se emite dicho comando y, al recibir el mensaje, extrae la información relevante, como el ID del proveedor, el ID del paciente y la ruta del archivo que se intenta persistir. <br>
+
+* Una vez el microservicio ingesta procesa el comando previamente mencionado, éste emite un **evento notificando la creación de ingesta** así como un comando para la anonimización de la data. 
+  * **El evento** es consumido por el `modulo de Imagenes de Ingesta`, mediante el cual se hace simulacion mediante **randomización para persistir en la base de datos si la imagen fue aceptada o rechadaza**.<br>
+  * **El comando** emitido tiene como fin **solicitar el anonimizado de las imagenes**. Este comando consumido por el microservicio de anonimización de datos.<br>
+
+* Dentro del microservicio **anonimizador de datos** se emite dos comandos una vez la anonimización es procesada exitosamente
+  * **El primer comando** es consumido por el microservicio de **etiquetado y categorización** mediante el cual se solicita la categorización y etiquetado de la data.<br>
+  * **El segundo comando** que emite solicita la **eliminación de la data en crudo ingestada**. Este comando emite un mensaje enviando el **ingesta_id** y es consumido por el microservicio **ingesta**, el cual realiza **un soft delete** de la información de la ingesta.<br>
+
+* Dentro del microservicio de **etiquetado y categorizacion de datos** se emite un comando de entrenamiento de data al IA. Para fines de este experimento, estamos simulando la respuesta de los modelos de entrenamiento, y se emite un segundo comando para que después de etiquetado y categorización **se distribuya la información**.<br><br><br>
+
+### Haciendo uso de Eventos de Integración:
+
+Bajo lo mencionado anteriormente, hemos optado por el uso de **eventos de integración** en lugar de eventos con carga de estado debido a las siguientes razones: 
+
+1. Los eventos de integración permite un _**desacomplamiento entre microservicios**_ ya que permite la interación sin depende del estado completo de otros servicios. Cada microservicio necesita reaccionar únicamente a eventos relevantes sin almacenar o gestionar información innecesaria (_**ej: El microservicio de etiquetado y categorización no necesita enterarse de que la data cruda es eliminada**_). 
+
+2. Con el uso de eventos de integración _**se optimiza el tráfico de datos **_ dado que el peso de los mensajes en la comunicación son significativamente de menor peso vs los mensajes emitidos a partir de eventos de integración, con lo que se hace uso eficiente en el uso de la red y por ende se mejora la eficiencia general del sistema. 
+
+3. Al representar acciones especificas, los eventos de integración facilizan la trazabilidad de los cambios que ocurrieron en el sistema, lo que a su vez favorece al monitoreo y depuración.
+
+4. Finalmente, y como se ha podido observar a lo largo del contenido del curso, los eventos de integración facilitan la restauración en el flujo de trabajo en caso de fallos o pérdida de datos, sin necesidad de reconstruir estados completos de las entidades involucradas. Esto está alineado con el objetivo que se quiere lograr mediante el atributo de calidad de Integridad.<br><br><br>
+
+### Avro vs Protobuf:
+Para la serialización de eventos, hemos decidio usar Apache Avro en lugar de Protobuf debido a las siguientes ventajas: 
+
+1. Avro permite una definicion menos estricta y manejo de cambios en versiones menos complejo. Esto a su vez facilita la integración en la comunicación entre microservicios, en donde se pueden tener diferentes versiones del esquema sin romper la retrocompatibilidad entre estos.
+
+2. Al tener como restricción técnica el uso de Apache Pulsar como Broker de eventos, vemos que Avro ofrece una integración más fluida gracias a su compatibilidad con Confliente Schema Registry, permitiendo validar y gestionar esquemas de eventos de manera centralizada. 
+
+3. Avro tiene un mejor desempeño en escenarios donde se requiere serialización rápida y eficiente, al igual que favorece el desacoplamiento y la escalabilidad, lo cual se alinea con los atributos de calidad que hemos seleccionado para la ejecución de este experimento. 
+
+### Haciendo uso de Eventos de Integración:
+---
+## Patrones y Tacticas Usados para el almacenado de datos
+Para este experimento, hemos optado por un enfoque **descentralizado** con ciertas estrategias de sincronización cuando sea necesario. A continuación, las razones que nos llevaron a tomar dicha decision: 
+
+
+1. Mayor autonomía de los microservicios (Descentralización):
+Cada uno de los tres microservicios mantendrá su propia base de datos con el fin de garantizar la independencia y favorecer el desacoplamiento. A su vez esto facilita la escalabilidad, permitiendo que cada servicio maneje su propia lógica de persistencia sin depender de una única base de datos centralizada. 
+
+2. Aunque cada microservicio mantiene su propia base de datos, ciertos datos clave, como el estado de procesamiento de la ingesta de datos es propagado a través de los eventos de integración, esto con el fin de evitar consultas a otras bases de datos, facilitando así la sincronización eventual sin generar dependencias fuertes.
+
+3. Para garantizar la trazabilidad de los datos, vamos aplicar estrategias como soft delete en el microservicio de ingesta. Esto nos permitirá eliminar registros sin perder completamente la información. 
+
+
+### Uso del Patron CRUD
+
+Además de ser un patron ampliamente utilizado, consideramos que para el objetivo que se quiere con el experimento de poner en marcha una prueba de concepto, el tener que no depender de una infraestructura adicional para el almacenamiento de eventos como sucede con los Event Sourcing, nos facilitó el desarrollo y mantenimiento de los microservicios. 
+
+Adicional a esto con el Patron CRUD se pueden acceder directamente a la ultima versión del estado de la informacion sin necesidad de tener que construirlo desde el historial de eventos. Esto reduce complejidad operatica y facilita las consultas en tiempo real. Además por como se han estructurado las operaciones y gestion de los datos dentro de los microservicios del experimento, no requerimos mecanismos avanzados de versionado o trazabilidad granular de cambios en el estado. 
+
+Por ultimo, como decidimos implementar dentro de ciertas tablas Soft Delete en lugar de eliminaciones fisicas, con el patron CRUD se facilita la trazabilidad sin mantener un historial completo de eventos. 
+
+---
+## Plataforma de Despliegue
+
+Para este experimento, hemos decidido utilizar Google Cloud Platform (GCP) como nuestra plataforma de despliegue. La principal razon es que contabamos con el bono redimible otorgado por la universidad, adicional a la experiencia que hemos adquirido en cursos anteriores en el manejo de la plataforma nos permite reducir el costo y esfuerzo requerido para la implementación.  Adicional GCP se caracteriza por ser una plataforma flexible que permite el escalado automático de los recursos segun la demanda, ideal para el tipo de pruebas de carga y analisis de rendimiento que necesitamos realizar dentro de este experimento. 
+
+Otra de las razones por las que elegimos GCP es su compatibilidad con Kubernetes mediante su servicio Google Kubernetes Engine, lo que facilita aun mas el despliegue de aplicaciones basadas en microservicios como sucede en este caso, garantizando a su vez que cada microservicio puede operar de forma independiente dentro de una arquitectura distribuida. 
+
+Dentro de la Herramienta s se construyeron los siguientes recursos: 
+
+### Instancia EC2 Para el despliegue de Pulsar
+
+![Captura de pantalla 2025-03-02 a la(s) 6 07 30 p  m](https://github.com/user-attachments/assets/d30c60e9-e93c-4f69-a7fd-407da92c7ce6)
+
+
+### Base de Datos MySQL por cada uno de los microservicios
+
+<img width="657" alt="Captura de pantalla 2025-03-02 a la(s) 9 04 10 p  m" src="https://github.com/user-attachments/assets/c6c8d797-4f05-4f94-8cf8-83c2a7523d77" />
+
+### Artifact Registry para imagenes
+![image](https://github.com/user-attachments/assets/70b09084-8548-4dcc-a7a2-c0cf7ca3295b)
+
+
+### Cluster de Kubernetes con Kubernetes Engine
+
+![Captura de pantalla 2025-03-02 a la(s) 6 09 22 p  m](https://github.com/user-attachments/assets/58e21e22-7694-4121-b50d-9cd7b0d5711a)
+
+### Ingress
+<img width="1445" alt="Captura de pantalla 2025-03-02 a la(s) 9 02 05 p  m" src="https://github.com/user-attachments/assets/40752875-9988-4ebc-8994-ea376a912824" />
+
+
+### Cargas de trabajo para cada uno de los microservicios
+<img width="1454" alt="Captura de pantalla 2025-03-02 a la(s) 9 02 17 p  m" src="https://github.com/user-attachments/assets/90b59241-5324-4761-962a-dd51e0a3a8ec" />
+
+
+
