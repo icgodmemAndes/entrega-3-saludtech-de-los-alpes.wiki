@@ -90,6 +90,14 @@ Adicional a esto con el Patron CRUD se pueden acceder directamente a la ultima v
 
 Por ultimo, como decidimos implementar dentro de ciertas tablas Soft Delete en lugar de eliminaciones fisicas, con el patron CRUD se facilita la trazabilidad sin mantener un historial completo de eventos. 
 
+### Uso del Patron sagas por coreografia
+
+La lógica de negocio se encuentra localizada en cada servicio y cada servicio administra y valida su propio dominio. Por cada acción también definimos una acción de compensación en caso de fallo. Para la arquitectura planteada para saludTech de los Alpes, se tiene una Long running transaction para el proceso de tratamiento del video ingestado por una compañia usando una coreografia completa desde el BFF hasta el componente de etiquetado, donde cada microservicio va actualizando datos en su propia base de datos y emitiendo comandos para que los demas microservicios sigan complementando la transacción. En caso de fallos, se desea que las operaciones anteriores sean revertidas teniendo control de todas las operaciones realizadas, por tal motivo se introducen operaciones de compensación o "rollback" donde cada servicio le comunica al anterior que hacer para que se propage la compensación desde donde se origino hacia el BFF como se observa en la figura a continuación.
+
+
+![image](https://github.com/user-attachments/assets/dfea54c1-2ff2-4247-b747-1c1b0ac37f73)
+
+
 ---
 ## Plataforma de Despliegue
 
