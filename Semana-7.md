@@ -100,8 +100,18 @@ Por ultimo, como decidimos implementar dentro de ciertas tablas Soft Delete en l
 
 La lógica de negocio se encuentra localizada en cada servicio y cada servicio administra y valida su propio dominio. Por cada acción también definimos una acción de compensación en caso de fallo. Para la arquitectura planteada para saludTech de los Alpes, se tiene una Long running transaction para el proceso de tratamiento del video ingestado por una compañia usando una coreografia completa desde el BFF hasta el componente de etiquetado, donde cada microservicio va actualizando datos en su propia base de datos y emitiendo comandos para que los demas microservicios sigan complementando la transacción. En caso de fallos, se desea que las operaciones anteriores sean revertidas teniendo control de todas las operaciones realizadas, por tal motivo se introducen operaciones de compensación o "rollback" donde cada servicio le comunica al anterior que hacer para que se propage la compensación desde donde se origino hacia el BFF como se observa en la figura a continuación.
 
-
 ![image](https://github.com/user-attachments/assets/dfea54c1-2ff2-4247-b747-1c1b0ac37f73)
+
+#### Validación por sql query de ejecución de la coreografía.
+
+`select  i.id as id_ingesta, a.id as id_anonimizao, e.id as id_etiquetado,
+		i.estado as estado_ingesta, a.url_path as estado_anonimizado, e.estado as estado_etiquetado
+	from ingestas.ingestas i
+	left join anonimizados.anonimizados a on i.id = a.id_ingesta
+	left join etiquetados.etiquetados e on a.id = e.id_anonimizado
+where i.id = 'b84fd4b4-980d-40a0-92d6-88239add8134' and i.estado = 'Fallida';`
+
+![image](https://github.com/user-attachments/assets/7a2ce9fc-7c5e-4865-af2f-e886b243bfdd)
 
 ### BFF
 
