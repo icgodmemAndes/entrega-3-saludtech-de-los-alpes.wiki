@@ -48,6 +48,8 @@ Como se puede observar, en este experimento contaremos con cuatro componentes qu
 
 * Dentro del microservicio de **etiquetado y categorizacion de datos** se emite un comando de entrenamiento de data al IA. Para fines de este experimento, estamos simulando la respuesta de los modelos de entrenamiento, y se emite un segundo comando para que después de etiquetado y categorización **se distribuya la información**.<br><br><br>
 
+* En caso de que se produzcan fallos en alguno de los microservicios, se realizan comandos de compensación para revertir toda la transacción hasta su origen usando el patron sagas con coreografia. Iniciando por el microservicio de **etiquetado y categorización de datos*** se emite un comando **Revertir anonimizado** para que el microservicio **anonimizador de datos** los reciba y realice las respectivas actividades de compensación de la anonimización, posterior a esto, el **anonimizador de datos** emite un comando **Revertir ingesta** el cual es consumido por el microservicio de **Ingesta** El cual se encarga de revertir la operación de ingesta de la data. Finalmente, se emite un **Evento de fallo de ingesta** el cual es recibido y consumido por el componente **BFF** para que el usuario finalmente obtenga retroalimentación de la falla en su transacción larga.
+
 ### Haciendo uso de Eventos de Integración:
 
 Bajo lo mencionado anteriormente, hemos optado por el uso de **eventos de integración** en lugar de eventos con carga de estado debido a las siguientes razones: 
