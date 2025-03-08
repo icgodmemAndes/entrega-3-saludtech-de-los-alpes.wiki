@@ -4,9 +4,9 @@
 - [Postman Colección](https://documenter.getpostman.com/view/5528678/2sAYdoF7Vr)
 - [Diagramas TO-BE Refinados](https://uniandes-my.sharepoint.com/:b:/g/personal/c_zapatat_uniandes_edu_co/ETiIykxmKKdOhxj27bFC1c0BfyL0lkYXXLCRAk4K4YiVNQ?e=mdeTIv)
 ---
-## Seleccion de Escenarios de Calidad.
+## Selección de Escenarios de Calidad.
 
-Para el desarrollo de la entrega cuatro, de acuerdo a los [escenarios de calidad definidos](https://uniandes-my.sharepoint.com/:p:/g/personal/c_zapatat_uniandes_edu_co/ERB6FDTa5TNMsO7EAE8ovD4BksQSCO-AVHpIfjU_1YjXDQ?e=FcIpLD) hemos selecciónado los siguientes escenarios de calidad para el desarrollo del experimento:
+Para el desarrollo de la entrega cinco (entrega final), de acuerdo a los [escenarios de calidad definidos](https://uniandes-my.sharepoint.com/:p:/g/personal/c_zapatat_uniandes_edu_co/ERB6FDTa5TNMsO7EAE8ovD4BksQSCO-AVHpIfjU_1YjXDQ?e=FcIpLD) hemos selecciónado los siguientes escenarios de calidad para el desarrollo del experimento:
 
 * Atributo de Calidad: Confidencialidad
   * Escenario de Calidad: Anonimizador de Datos
@@ -17,13 +17,11 @@ Para el desarrollo de la entrega cuatro, de acuerdo a los [escenarios de calidad
   Todas las imagenes recibidas por el sistema deben ser anonimizadas para garantizar la confidencialidad de los usuarios y los proveedores de salud, evitando que sus datos sensibles sean expuestos. Para ello, los datos sensibles de las imagenes cargadas seran eliminados garantizandose que el 100% de las imagenes deben de estar anonimizadas antes de ser etiquetadas y guardadas. 
 
 
-
 <br><br>
 * Atributo de Calidad: Escalabilidad
   * Escenario de Calidad: Ingesta Masiva de Datos
 
 ![NoMonoliticas-2025-03-08-035958](https://github.com/user-attachments/assets/8d2a4c67-0fd9-445e-9752-c66066b1ebea)
-
 
   * Objetivo: En picos de alta demananda ante un aumento en la cantidad de datos provenientes de partnership, el sistema ingesta debe escalar automaticamente para absorber el incremento, sin generar afectación en latencia ni en la integridad de los datos. Para ello, sistema deberá activar mecanismos de autoescalado y distribuir la carga en multiples instancia, garantizando así que el procesamiento sea continuo y sin retrasos. El incremento en carga debe ser hasta de un 150% en menos de 60 segundos, manteniendo una tasa de procesameinto del 99%. 
 
@@ -35,8 +33,12 @@ Para el desarrollo de la entrega cuatro, de acuerdo a los [escenarios de calidad
 
   * Objetivo: Garantizar que los datos etiquetados y categorizados sean correctos, completos y no sufran de alteraciones indebildas durante el procesamiento y la transmisión. Para ello no podrá haber pérdida de información ni data corrupta, siendo esta procesada y categorizada en el 99,95% de las veces
 
+## [Resultados de la experimentación](https://uniandes-my.sharepoint.com/:b:/g/personal/c_zapatat_uniandes_edu_co/ET5jE2KPjw5Po4lSaMKwLnoBhZOoP5wQsb1Wgxl2HAh0Ng?e=xs5gtF)
+
+**[PDF](https://uniandes-my.sharepoint.com/:b:/g/personal/c_zapatat_uniandes_edu_co/ET5jE2KPjw5Po4lSaMKwLnoBhZOoP5wQsb1Wgxl2HAh0Ng?e=xs5gtF)**
+
 ---
-## Definicion de Eventos de Acuerdo a los Escenarios de Calidad
+## Definición de Eventos de Acuerdo a los Escenarios de Calidad
 Como se puede observar, en este experimento contaremos con cuatro componentes que interactuarán entre sí mediante comandos y eventos emitidos:
 
 * El primer componente es un **comando enviado por el Backend for Frontend para solicitar la creación de una ingesta**. El microservicio de ingesta está suscrito al tópico donde se emite dicho comando y, al recibir el mensaje, extrae la información relevante, como el ID del proveedor, el ID del paciente y la ruta del archivo que se intenta persistir. <br>
@@ -59,7 +61,7 @@ Bajo lo mencionado anteriormente, hemos optado por el uso de **eventos de integr
 
 1. Los eventos de integración permite un _**desacomplamiento entre microservicios**_ ya que permite la interación sin depende del estado completo de otros servicios. Cada microservicio necesita reaccionar únicamente a eventos relevantes sin almacenar o gestionar información innecesaria (_**ej: El microservicio de etiquetado y categorización no necesita enterarse de que la data cruda es eliminada**_). 
 
-2. Con el uso de eventos de integración _**se optimiza el tráfico de datos **_ dado que el peso de los mensajes en la comunicación son significativamente de menor peso vs los mensajes emitidos a partir de eventos de integración, con lo que se hace uso eficiente en el uso de la red y por ende se mejora la eficiencia general del sistema. 
+2. Con el uso de eventos de integración _**se optimiza el tráfico de datos**_ dado que el peso de los mensajes en la comunicación son significativamente de menor peso vs los mensajes emitidos a partir de eventos de integración, con lo que se hace uso eficiente en el uso de la red y por ende se mejora la eficiencia general del sistema. 
 
 3. Al representar acciones especificas, los eventos de integración facilizan la trazabilidad de los cambios que ocurrieron en el sistema, lo que a su vez favorece al monitoreo y depuración.
 
