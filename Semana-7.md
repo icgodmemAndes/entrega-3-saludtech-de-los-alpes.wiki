@@ -8,7 +8,7 @@ Para el desarrollo de la entrega cuatro, de acuerdo a los [escenarios de calidad
 * Atributo de Calidad: Confidencialidad
   * Escenario de Calidad: Anonimizador de Datos
 
-![Escenario de calidad confidencialidad](https://github.com/user-attachments/assets/a06d721a-ee93-415d-8632-ced39538e138)
+![Escenario de calidad confidencialidad](https://github.com/user-attachments/assets/4b2fd547-973e-4979-a8fe-5ea50594d056)
 
   * Objetivo:<br>
   Todas las imagenes recibidas por el sistema deben ser anonimizadas para garantizar la confidencialidad de los usuarios y los proveedores de salud, evitando que sus datos sensibles sean expuestos. Para ello, los datos sensibles de las imagenes cargadas seran eliminados garantizandose que el 100% de las imagenes deben de estar anonimizadas antes de ser etiquetadas y guardadas. 
